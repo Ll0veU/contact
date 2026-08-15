@@ -1,0 +1,2 @@
+<script setup>import content from './content.json';</script>
+<template><main class="shell page"><nav><a href="../">← Ll0veU</a><span class="eyebrow">CONTACT / SAY HELLO</span></nav><header class="page-head"><p class="eyebrow">Open channel</p><h1>{{content.headline[0]}}<br><em>{{content.headline[1]}}</em></h1><p class="lede">{{content.intro}}</p></header><section class="contact-links"><a v-for="link in content.links" :key="link.href" :href="link.href"><span>{{link.label}}</span><strong>{{link.value}} ↗</strong></a></section></main></template>

@@ -1,0 +1,8 @@
+{
+  "headline": ["Let’s make", "something better."],
+  "intro": "The best way to reach me is email. I’m happy to talk about open source, collaborations, or a particularly stubborn bug.",
+  "links": [
+    {"label":"Email","value":"xyz4821@foxmail.com","href":"mailto:xyz4821@foxmail.com"},
+    {"label":"GitHub","value":"@Ll0veU","href":"https://github.com/Ll0veU"}
+  ]
+}
