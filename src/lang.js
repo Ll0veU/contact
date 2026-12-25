@@ -52,6 +52,17 @@ function syncDomLang(next) {
   }
 }
 
+function syncQueryLang(next) {
+  if (typeof window === 'undefined') return
+  try {
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', next)
+      window.history.replaceState(null, '', url.toString())
+    }
+  } catch {}
+}
+
 export function applyInitialLang() {
   const initial = detectInitialLang()
   lang.value = initial
@@ -64,6 +75,7 @@ export function setLang(next) {
   lang.value = normalized
   setStoredLang(normalized)
   syncDomLang(normalized)
+  syncQueryLang(normalized)
   return normalized
 }
 
