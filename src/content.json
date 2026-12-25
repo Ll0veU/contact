@@ -1,8 +1,184 @@
 {
-  "headline": ["Let’s make", "something better."],
-  "intro": "The best way to reach me is email. I’m happy to talk about open source, collaborations, or a particularly stubborn bug.",
-  "links": [
-    {"label":"Email","value":"xyz4821@foxmail.com","href":"mailto:xyz4821@foxmail.com"},
-    {"label":"GitHub","value":"@Ll0veU","href":"https://github.com/Ll0veU"}
-  ]
+  "pageTitle": {
+    "en": "Contact — Yizhao Xiao",
+    "zh": "联系 — 肖亦钊"
+  },
+  "eyebrow": {
+    "en": "Direct Channels · Industry & Academic",
+    "zh": "公开联络渠道 · 工程求职与学术交流"
+  },
+  "headline": [
+    {
+      "en": "Direct Channels,",
+      "zh": "工程合作与"
+    },
+    {
+      "en": "Clear Collaboration.",
+      "zh": "学术联系渠道。"
+    }
+  ],
+  "intro": {
+    "en": "Whether you are reaching out regarding Software / AI Engineering opportunities or academic research collaborations in embodied AI and systems security, please use the dedicated channels below.",
+    "zh": "无论您是关注软件与 AI 工程职位招聘、技术合作，还是面向具身智能与系统安全方向的学术研究交流与课题探讨，均可通过以下对应渠道与我直接联系。"
+  },
+  "ui": {
+    "channelsHeading": {
+      "en": "Verified Channels",
+      "zh": "已验证联络方式"
+    },
+    "copy": {
+      "en": "Copy",
+      "zh": "复制"
+    },
+    "copied": {
+      "en": "Copied ✓",
+      "zh": "已复制 ✓"
+    },
+    "openExternal": {
+      "en": "Open ↗",
+      "zh": "访问 ↗"
+    },
+    "compose": {
+      "en": "Mailto ↗",
+      "zh": "发邮件 ↗"
+    }
+  },
+  "channels": [
+    {
+      "id": "academic-email",
+      "index": "01",
+      "tag": {
+        "en": "Academic / Research",
+        "zh": "学术 / 科研套瓷"
+      },
+      "label": {
+        "en": "UCLA Academic Email",
+        "zh": "UCLA 学术邮箱"
+      },
+      "value": "yzxiao@cs.ucla.edu",
+      "href": "mailto:yzxiao@cs.ucla.edu",
+      "copyable": true,
+      "external": false,
+      "note": {
+        "en": "Preferred for faculty outreach, research labs, embodied AI, and systems security collaborations.",
+        "zh": "适用于高校课题组联系、科研论文交流以及具身智能与系统安全方向学术合作。"
+      }
+    },
+    {
+      "id": "industry-email",
+      "index": "02",
+      "tag": {
+        "en": "Industry / Recruiting",
+        "zh": "工程求职 / 商务沟通"
+      },
+      "label": {
+        "en": "General & Recruiting Email",
+        "zh": "通用与求职邮箱"
+      },
+      "value": "xyz4821@foxmail.com",
+      "href": "mailto:xyz4821@foxmail.com",
+      "copyable": true,
+      "external": false,
+      "note": {
+        "en": "Preferred for SWE / AI engineering internships, technical interviews, and open-source inquiries.",
+        "zh": "适用于软件工程 / AI 工程实习求职、技术面试沟通与开源项目交流。"
+      }
+    },
+    {
+      "id": "github",
+      "index": "03",
+      "tag": {
+        "en": "Code & Open Source",
+        "zh": "代码与开源仓库"
+      },
+      "label": {
+        "en": "GitHub",
+        "zh": "GitHub"
+      },
+      "value": "@Ll0veU",
+      "href": "https://github.com/Ll0veU",
+      "copyable": false,
+      "external": true,
+      "note": {
+        "en": "Public repositories including k2tool, systems coursework, and the Digital Garden multi-repo architecture.",
+        "zh": "包含 k2tool 命令行工具、系统底层课程实践以及 Digital Garden 多仓库架构代码。"
+      }
+    },
+    {
+      "id": "linkedin",
+      "index": "04",
+      "tag": {
+        "en": "Professional Network",
+        "zh": "职业档案"
+      },
+      "label": {
+        "en": "LinkedIn",
+        "zh": "LinkedIn"
+      },
+      "value": "Yizhao Xiao",
+      "href": "https://www.linkedin.com/in/yizhao-xiao-637694400/",
+      "copyable": false,
+      "external": true,
+      "note": {
+        "en": "Academic and engineering profile on LinkedIn.",
+        "zh": "LinkedIn 个人教育与工程经历档案。"
+      }
+    }
+  ],
+  "availability": {
+    "eyebrow": {
+      "en": "Availability & Focus",
+      "zh": "当前状态与合作方向"
+    },
+    "status": {
+      "en": "Open to Summer 2027 & Research",
+      "zh": "开放 2027 暑期实习与科研合作"
+    },
+    "meta": [
+      {
+        "label": { "en": "Affiliation", "zh": "当前学位" },
+        "value": { "en": "UCLA M.S. in Computer Science", "zh": "UCLA 计算机科学理学硕士（Samueli 工程学院）" }
+      },
+      {
+        "label": { "en": "Location", "zh": "所在地点" },
+        "value": { "en": "Los Angeles, CA", "zh": "美国加州洛杉矶（Los Angeles, CA）" }
+      },
+      {
+        "label": { "en": "Timeline", "zh": "毕业时间" },
+        "value": { "en": "2026.09 – Expected Summer 2028", "zh": "2026.09 – 预计 2028 年夏毕业" }
+      },
+      {
+        "label": { "en": "Undergraduate", "zh": "本科背景" },
+        "value": { "en": "Wuhan University · B.Eng. in Cyberspace Security", "zh": "武汉大学 · 网络空间安全工学学士（2022–2026）" }
+      }
+    ],
+    "tracks": [
+      {
+        "id": "engineering",
+        "tag": { "en": "Track 01 · Engineering", "zh": "方向 01 · 工程求职" },
+        "title": { "en": "SWE & AI Engineering", "zh": "软件工程与 AI 工程实习" },
+        "description": {
+          "en": "Open to Summer 2027 Software Engineering, AI Engineering, and Systems/Backend internships. Experience spans Playwright/asyncio validation pipelines, C++ cross-platform SDK encapsulation, and Vue 3 + Flask + Docker applications.",
+          "zh": "寻求 2027 年暑期软件工程（SWE）、AI 工程与系统/后端研发实习机会。具备 Playwright/asyncio 自动化核验流水线、C++ 跨平台 SDK 封装及 Vue 3 + Flask + Docker 全栈系统开发经验。"
+        },
+        "ctaLabel": { "en": "Engineering Resume", "zh": "查看工程求职简历" },
+        "ctaHref": "/resume-site/?focus=engineering",
+        "secondaryLabel": { "en": "Projects", "zh": "项目作品集" },
+        "secondaryHref": "/projects/"
+      },
+      {
+        "id": "research",
+        "tag": { "en": "Track 02 · Research", "zh": "方向 02 · 学术套瓷" },
+        "title": { "en": "Embodied AI & Systems Security", "zh": "具身智能与系统安全研究" },
+        "description": {
+          "en": "Open to research collaborations in vision-based robot learning, dexterous manipulation (Isaac Gym, PointNet, PPO), 3D/4D simulation, and trustworthy / secure AI & cyber-physical systems.",
+          "zh": "开放面向基于视觉的机器人学习与灵巧手操作（Isaac Gym / PointNet / PPO）、三维/四维具身仿真以及可信安全 AI 与信息物理系统方向的科研合作与交流。"
+        },
+        "ctaLabel": { "en": "Research CV", "zh": "查看学术科研履历" },
+        "ctaHref": "/resume-site/?focus=research",
+        "secondaryLabel": { "en": "Research Projects", "zh": "科研项目详情" },
+        "secondaryHref": "/projects/"
+      }
+    ]
+  }
 }
