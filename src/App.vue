@@ -2,7 +2,7 @@
 import { ref, watchEffect, onBeforeUnmount } from 'vue'
 import content from './content.json'
 import SiteHeader from './components/SiteHeader.vue'
-import { lang, pick } from './lang.js'
+import { pick } from './lang.js'
 
 const copiedId = ref(null)
 let copyTimer = null
@@ -25,11 +25,7 @@ function fallbackCopy(text) {
   document.body.appendChild(textarea)
   textarea.select()
   let ok = false
-  try {
-    ok = document.execCommand('copy')
-  } catch {
-    ok = false
-  }
+  try { ok = document.execCommand('copy') } catch { ok = false }
   document.body.removeChild(textarea)
   return ok
 }
@@ -60,136 +56,124 @@ async function copyChannelValue(channel) {
 <template>
   <SiteHeader />
   <main class="shell">
-    <header class="pt-[4vw] pb-[3vw] max-w-read reveal">
-      <p class="eyebrow">{{ pick(content.eyebrow) }}</p>
-      <h1
-        class="font-display font-bold m-0"
-        :class="lang === 'zh'
-          ? 'text-[clamp(2.2rem,5.8vw,4.4rem)] leading-[1.14] tracking-tight'
-          : 'text-[clamp(2.25rem,6.4vw,4.9rem)] leading-[0.96] tracking-tightest'"
-      >
-        {{ pick(content.headline[0]) }}<br>
-        <em class="not-italic text-accent">{{ pick(content.headline[1]) }}</em>
+    <header class="pb-6 border-b border-line reveal">
+      <h1 class="font-display font-semibold text-[1.95rem] sm:text-[2.2rem] leading-tight tracking-tight text-ink m-0">
+        {{ pick(content.heading) }}
       </h1>
-      <p class="lede">{{ pick(content.intro) }}</p>
+      <p class="lede mt-2.5 mb-0 max-w-2xl">
+        {{ pick(content.intro) }}
+      </p>
     </header>
 
-    <!-- Structured Contact Channels -->
-    <section aria-labelledby="channels-heading" class="reveal">
-      <div class="flex items-center justify-between border-b border-line pb-3">
-        <h2 id="channels-heading" class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-muted m-0">
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1.35fr_0.95fr] items-start delay-1">
+      <!-- Left: Direct Contact Channels -->
+      <section aria-labelledby="channels-heading">
+        <h2 id="channels-heading" class="font-display font-semibold text-[1.15rem] text-ink m-0 mb-4">
           {{ pick(content.ui.channelsHeading) }}
         </h2>
-        <span class="font-mono text-[0.68rem] text-muted">0{{ content.channels.length }}</span>
-      </div>
 
-      <div class="divide-y divide-line border-b border-line">
-        <article
-          v-for="channel in content.channels"
-          :key="channel.id"
-          class="py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
-        >
-          <div class="min-w-0 max-w-xl">
-            <div class="flex flex-wrap items-center gap-2.5 mb-2">
-              <span class="card-index">{{ channel.index }}</span>
-              <span class="font-mono text-[0.66rem] uppercase tracking-[0.08em] px-2 py-0.5 border border-line rounded-sm text-acid bg-panel">
-                {{ pick(channel.tag) }}
-              </span>
-              <span class="font-mono text-[0.74rem] text-muted">
-                {{ pick(channel.label) }}
-              </span>
+        <div class="rounded-lg border border-line divide-y divide-line bg-bg">
+          <article
+            v-for="channel in content.channels"
+            :key="channel.id"
+            class="p-5 flex flex-col gap-3"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded bg-accentSoft text-accent font-mono text-[0.7rem] font-medium">
+                  {{ pick(channel.tag) }}
+                </span>
+                <span class="text-[0.84rem] font-medium text-muted">
+                  {{ pick(channel.label) }}
+                </span>
+              </div>
             </div>
-            <p class="m-0 text-sm text-muted leading-relaxed">
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <a
+                :href="channel.href"
+                :target="channel.external ? '_blank' : undefined"
+                :rel="channel.external ? 'noopener noreferrer' : undefined"
+                class="font-mono text-[0.98rem] font-medium text-ink hover:text-accent transition-colors break-all"
+              >
+                {{ channel.value }}
+              </a>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  v-if="channel.copyable"
+                  type="button"
+                  @click="copyChannelValue(channel)"
+                  :data-copy-id="channel.id"
+                  class="px-2.5 py-1 rounded-md border text-[0.78rem] font-medium transition-colors"
+                  :class="copiedId === channel.id
+                    ? 'border-accent bg-accentSoft text-accent'
+                    : 'border-line bg-panel text-muted hover:text-ink hover:border-accent/60'"
+                >
+                  {{ copiedId === channel.id ? pick(content.ui.copied) : pick(content.ui.copy) }}
+                </button>
+                <a
+                  :href="channel.href"
+                  :target="channel.external ? '_blank' : undefined"
+                  :rel="channel.external ? 'noopener noreferrer' : undefined"
+                  class="px-2.5 py-1 rounded-md border border-line bg-panel text-[0.78rem] font-medium text-accent hover:border-accent transition-colors"
+                >
+                  {{ channel.external ? pick(content.ui.openExternal) : pick(content.ui.sendEmail) }}
+                </a>
+              </div>
+            </div>
+
+            <p class="m-0 text-[0.86rem] text-muted leading-relaxed">
               {{ pick(channel.note) }}
             </p>
-          </div>
+          </article>
+        </div>
+      </section>
 
-          <div class="flex flex-wrap items-center gap-2.5 md:justify-end shrink-0 min-w-0">
-            <a
-              :href="channel.href"
-              :target="channel.external ? '_blank' : undefined"
-              :rel="channel.external ? 'noopener noreferrer' : undefined"
-              class="font-display font-medium text-[1.15rem] md:text-[1.28rem] text-ink hover:text-accent transition-colors duration-200 break-all"
-            >
-              {{ channel.value }}
-              <span class="font-mono text-[0.82rem] ml-1 text-accent">↗</span>
-            </a>
-
-            <button
-              v-if="channel.copyable"
-              type="button"
-              @click="copyChannelValue(channel)"
-              :data-copy-id="channel.id"
-              :aria-label="`${pick(content.ui.copy)} ${channel.value}`"
-              class="font-mono text-[0.7rem] uppercase tracking-[0.06em] px-2.5 py-1.5 border rounded-sm transition-colors duration-200"
-              :class="copiedId === channel.id
-                ? 'border-acid text-acid bg-panel'
-                : 'border-line text-muted hover:border-accent hover:text-accent bg-panel'"
-            >
-              {{ copiedId === channel.id ? pick(content.ui.copied) : pick(content.ui.copy) }}
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Formal Availability & Dual-Track Focus Summary Card -->
-    <section aria-labelledby="availability-heading" class="mt-10 delay-1">
-      <div class="bg-panel border border-line rounded-sm p-6 md:p-8">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-line">
-          <h2 id="availability-heading" class="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-acid m-0">
-            {{ pick(content.availability.eyebrow) }}
-          </h2>
-          <span class="inline-flex items-center self-start sm:self-auto font-mono text-[0.68rem] uppercase tracking-[0.06em] px-2.5 py-1 border border-acid/60 text-acid rounded-sm">
+      <!-- Right: Availability & Academic / Recruiting Context -->
+      <aside aria-labelledby="availability-heading" class="rounded-lg border border-line bg-panel/75 p-5 sm:p-6 space-y-5">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-full bg-accentSoft text-accent text-[0.75rem] font-medium mb-3">
             {{ pick(content.availability.status) }}
           </span>
+          <h2 id="availability-heading" class="font-display font-semibold text-[1.12rem] text-ink m-0">
+            {{ pick(content.availability.heading) }}
+          </h2>
         </div>
 
-        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-5 border-b border-line m-0">
+        <dl class="m-0 space-y-3 pt-3 border-t border-line">
           <div v-for="item in content.availability.meta" :key="item.label.en" class="min-w-0">
-            <dt class="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-muted mb-1">
+            <dt class="text-[0.74rem] font-mono uppercase tracking-[0.04em] text-muted">
               {{ pick(item.label) }}
             </dt>
-            <dd class="m-0 text-sm font-semibold text-ink leading-snug break-words">
+            <dd class="m-0 mt-0.5 text-[0.88rem] font-medium text-ink leading-snug">
               {{ pick(item.value) }}
             </dd>
           </div>
         </dl>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
+        <div class="space-y-3 pt-4 border-t border-line">
           <div
             v-for="track in content.availability.tracks"
             :key="track.id"
-            class="border border-line rounded-sm p-5 bg-bg/40 flex flex-col justify-between gap-4 min-w-0"
+            class="rounded-md border border-line bg-bg p-4"
           >
-            <div>
-              <p class="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-accent m-0 mb-2">
-                {{ pick(track.tag) }}
-              </p>
-              <h3 class="font-display font-medium text-lg text-ink m-0 mb-2">
-                {{ pick(track.title) }}
-              </h3>
-              <p class="text-sm text-muted leading-relaxed m-0">
-                {{ pick(track.description) }}
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                :href="track.ctaHref"
-                class="font-mono text-[0.72rem] uppercase tracking-[0.06em] px-3 py-1.5 border border-accent text-accent rounded-sm hover:bg-accent hover:text-bg transition-colors duration-200"
-              >
-                {{ pick(track.ctaLabel) }} →
-              </a>
-              <a
-                :href="track.secondaryHref"
-                class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-muted hover:text-ink transition-colors duration-200"
-              >
-                {{ pick(track.secondaryLabel) }} ↗
-              </a>
-            </div>
+            <h3 class="font-display font-semibold text-[0.96rem] text-ink m-0">
+              {{ pick(track.title) }}
+            </h3>
+            <p class="text-[0.84rem] text-muted leading-relaxed mt-1.5 mb-2.5">
+              {{ pick(track.description) }}
+            </p>
+            <a
+              :href="track.ctaHref"
+              class="inline-flex items-center gap-1 text-[0.82rem] font-medium text-accent hover:underline underline-offset-4"
+            >
+              <span>{{ pick(track.ctaLabel) }}</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
-      </div>
-    </section>
+      </aside>
+    </div>
   </main>
 </template>
